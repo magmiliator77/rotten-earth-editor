@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/imagenes/portada.svg" alt="Rotten Earth Editor — del primer bloque al nivel" width="100%"></p>
 
 <p align="center">
-  <a href="https://github.com/magmiliator77/rotten-earth-editor/releases/latest"><img alt="Descargar para Windows" src="https://img.shields.io/badge/Windows-Descargar-96dc58?style=for-the-badge&logo=windows&logoColor=101816"></a>
+  <a href="https://github.com/magmiliator77/rotten-earth-editor/releases/tag/v0.10.0"><img alt="Descargar para Windows" src="https://img.shields.io/badge/Windows-Descargar-96dc58?style=for-the-badge&logo=windows&logoColor=101816"></a>
   <img alt="Versión experimental 0.10.0" src="https://img.shields.io/badge/versión-0.10.0_experimental-263c35?style=for-the-badge">
   <img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478cbf?style=for-the-badge&logo=godotengine&logoColor=white">
 </p>
@@ -34,7 +34,7 @@ La geometría se valida al editarla y los cambios admiten deshacer. Los enlaces 
 
 ### Windows
 
-1. Descarga el ZIP de la [última versión](https://github.com/magmiliator77/rotten-earth-editor/releases/latest).
+1. Descarga el ZIP de la [última versión](https://github.com/magmiliator77/rotten-earth-editor/releases/tag/v0.10.0).
 2. Extrae la carpeta y abre `RottenEarthEditor.exe`.
 3. Crea un mapa desde **Archivo** y empieza con **Crear pieza**.
 4. Guarda el mapa antes de cerrar. La [guía](docs/GUIA.md) explica los controles y el flujo de trabajo.
