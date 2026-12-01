@@ -1,0 +1,251 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/editor_nivel/piezas/pieza_roca.gd" id="1"]
+[ext_resource type="Script" path="res://addons/editor_nivel/piezas/datos_pieza.gd" id="2"]
+[ext_resource type="Script" path="res://addons/editor_nivel/juego/aparicion.gd" id="3"]
+
+[sub_resource type="Resource" id="Resource_2ycl7"]
+script = ExtResource("2")
+etapa = "blockout"
+vertices = PackedVector3Array(-10, -0.3, 10, 10, -0.3, 10, 10, -0.3, -10, -10, -0.3, -10, -10, 0.3, 10, 10, 0.3, 10, 10, 0.3, -10, -10, 0.3, -10)
+ids_vertices = PackedInt32Array(1, 2, 3, 4, 5, 6, 7, 8)
+caras = Array[PackedInt32Array]([PackedInt32Array(5, 6, 7, 8), PackedInt32Array(4, 3, 2, 1), PackedInt32Array(1, 2, 6, 5), PackedInt32Array(2, 3, 7, 6), PackedInt32Array(3, 4, 8, 7), PackedInt32Array(4, 1, 5, 8)])
+ids_caras = PackedInt32Array(9, 10, 11, 12, 13, 14)
+material_caras = PackedInt32Array(-1, -1, -1, -1, -1, -1)
+materiales = Array[Material]([])
+metros_por_uv = 2.0
+uv_caras = Array[PackedFloat32Array]([])
+siguiente_id = 15
+
+[sub_resource type="Resource" id="Resource_ky2um"]
+script = ExtResource("2")
+etapa = "blockout"
+vertices = PackedVector3Array(-10, -2.5, 0.3, 10, -2.5, 0.3, 10, -2.5, -0.3, -10, -2.5, -0.3, -10, 2.5, 0.3, 10, 2.5, 0.3, 10, 2.5, -0.3, -10, 2.5, -0.3)
+ids_vertices = PackedInt32Array(1, 2, 3, 4, 5, 6, 7, 8)
+caras = Array[PackedInt32Array]([PackedInt32Array(5, 6, 7, 8), PackedInt32Array(4, 3, 2, 1), PackedInt32Array(1, 2, 6, 5), PackedInt32Array(2, 3, 7, 6), PackedInt32Array(3, 4, 8, 7), PackedInt32Array(4, 1, 5, 8)])
+ids_caras = PackedInt32Array(9, 10, 11, 12, 13, 14)
+material_caras = PackedInt32Array(-1, -1, -1, -1, -1, -1)
+materiales = Array[Material]([])
+metros_por_uv = 2.0
+uv_caras = Array[PackedFloat32Array]([])
+siguiente_id = 15
+
+[sub_resource type="Resource" id="Resource_4ijju"]
+script = ExtResource("2")
+etapa = "blockout"
+vertices = PackedVector3Array(-0.3, -2.5, 10, 0.3, -2.5, 10, 0.3, -2.5, -10, -0.3, -2.5, -10, -0.3, 2.5, 10, 0.3, 2.5, 10, 0.3, 2.5, -10, -0.3, 2.5, -10)
+ids_vertices = PackedInt32Array(1, 2, 3, 4, 5, 6, 7, 8)
+caras = Array[PackedInt32Array]([PackedInt32Array(5, 6, 7, 8), PackedInt32Array(4, 3, 2, 1), PackedInt32Array(1, 2, 6, 5), PackedInt32Array(2, 3, 7, 6), PackedInt32Array(3, 4, 8, 7), PackedInt32Array(4, 1, 5, 8)])
+ids_caras = PackedInt32Array(9, 10, 11, 12, 13, 14)
+material_caras = PackedInt32Array(-1, -1, -1, -1, -1, -1)
+materiales = Array[Material]([])
+metros_por_uv = 2.0
+uv_caras = Array[PackedFloat32Array]([])
+siguiente_id = 15
+
+[sub_resource type="Resource" id="Resource_pannh"]
+script = ExtResource("2")
+etapa = "blockout"
+vertices = PackedVector3Array(-3.5, -1, 3, 3.5, -1, 3, 3.5, -1, -3, -3.5, -1, -3, -3.5, 1, 3, 3.5, 1, 3, 3.5, 1, -3, -3.5, 1, -3)
+ids_vertices = PackedInt32Array(1, 2, 3, 4, 5, 6, 7, 8)
+caras = Array[PackedInt32Array]([PackedInt32Array(5, 6, 7, 8), PackedInt32Array(4, 3, 2, 1), PackedInt32Array(1, 2, 6, 5), PackedInt32Array(2, 3, 7, 6), PackedInt32Array(3, 4, 8, 7), PackedInt32Array(4, 1, 5, 8)])
+ids_caras = PackedInt32Array(9, 10, 11, 12, 13, 14)
+material_caras = PackedInt32Array(-1, -1, -1, -1, -1, -1)
+materiales = Array[Material]([])
+metros_por_uv = 2.0
+uv_caras = Array[PackedFloat32Array]([])
+siguiente_id = 15
+
+[sub_resource type="Resource" id="Resource_v8vei"]
+script = ExtResource("2")
+etapa = "blockout"
+vertices = PackedVector3Array(-0.75, -2, 0.75, 0.75, -2, 0.75, 0.75, -2, -0.75, -0.75, -2, -0.75, -0.75, 2, 0.75, 0.75, 2, 0.75, 0.75, 2, -0.75, -0.75, 2, -0.75)
+ids_vertices = PackedInt32Array(1, 2, 3, 4, 5, 6, 7, 8)
+caras = Array[PackedInt32Array]([PackedInt32Array(5, 6, 7, 8), PackedInt32Array(4, 3, 2, 1), PackedInt32Array(1, 2, 6, 5), PackedInt32Array(2, 3, 7, 6), PackedInt32Array(3, 4, 8, 7), PackedInt32Array(4, 1, 5, 8)])
+ids_caras = PackedInt32Array(9, 10, 11, 12, 13, 14)
+material_caras = PackedInt32Array(-1, -1, -1, -1, -1, -1)
+materiales = Array[Material]([])
+metros_por_uv = 2.0
+uv_caras = Array[PackedFloat32Array]([])
+siguiente_id = 15
+
+[sub_resource type="Resource" id="Resource_4n2ti"]
+script = ExtResource("2")
+etapa = "blockout"
+vertices = PackedVector3Array(-0.75, -2, 0.75, 0.75, -2, 0.75, 0.75, -2, -0.75, -0.75, -2, -0.75, -0.75, 2, 0.75, 0.75, 2, 0.75, 0.75, 2, -0.75, -0.75, 2, -0.75)
+ids_vertices = PackedInt32Array(1, 2, 3, 4, 5, 6, 7, 8)
+caras = Array[PackedInt32Array]([PackedInt32Array(5, 6, 7, 8), PackedInt32Array(4, 3, 2, 1), PackedInt32Array(1, 2, 6, 5), PackedInt32Array(2, 3, 7, 6), PackedInt32Array(3, 4, 8, 7), PackedInt32Array(4, 1, 5, 8)])
+ids_caras = PackedInt32Array(9, 10, 11, 12, 13, 14)
+material_caras = PackedInt32Array(-1, -1, -1, -1, -1, -1)
+materiales = Array[Material]([])
+metros_por_uv = 2.0
+uv_caras = Array[PackedFloat32Array]([])
+siguiente_id = 15
+
+[sub_resource type="Resource" id="Resource_nvymk"]
+script = ExtResource("2")
+etapa = "blockout"
+vertices = PackedVector3Array(-2.75, -0.35, 0.75, 2.75, -0.35, 0.75, 2.75, -0.35, -0.75, -2.75, -0.35, -0.75, -2.75, 0.35, 0.75, 2.75, 0.35, 0.75, 2.75, 0.35, -0.75, -2.75, 0.35, -0.75)
+ids_vertices = PackedInt32Array(1, 2, 3, 4, 5, 6, 7, 8)
+caras = Array[PackedInt32Array]([PackedInt32Array(5, 6, 7, 8), PackedInt32Array(4, 3, 2, 1), PackedInt32Array(1, 2, 6, 5), PackedInt32Array(2, 3, 7, 6), PackedInt32Array(3, 4, 8, 7), PackedInt32Array(4, 1, 5, 8)])
+ids_caras = PackedInt32Array(9, 10, 11, 12, 13, 14)
+material_caras = PackedInt32Array(-1, -1, -1, -1, -1, -1)
+materiales = Array[Material]([])
+metros_por_uv = 2.0
+uv_caras = Array[PackedFloat32Array]([])
+siguiente_id = 15
+
+[sub_resource type="Resource" id="Resource_45osx"]
+script = ExtResource("2")
+etapa = "blockout"
+vertices = PackedVector3Array(-2, -1, 2, -2, -1, -2, -2, 1, -2, 2, -1, 2, 2, -1, -2, 2, 1, -2)
+ids_vertices = PackedInt32Array(1, 2, 3, 4, 5, 6)
+caras = Array[PackedInt32Array]([PackedInt32Array(4, 5, 6), PackedInt32Array(3, 2, 1), PackedInt32Array(1, 2, 5, 4), PackedInt32Array(2, 3, 6, 5), PackedInt32Array(3, 1, 4, 6)])
+ids_caras = PackedInt32Array(7, 8, 9, 10, 11)
+material_caras = PackedInt32Array(-1, -1, -1, -1, -1)
+materiales = Array[Material]([])
+metros_por_uv = 2.0
+uv_caras = Array[PackedFloat32Array]([])
+siguiente_id = 12
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hpodu"]
+sky_top_color = Color(0.45, 0.5, 0.55, 1)
+sky_horizon_color = Color(0.55, 0.6, 0.65, 1)
+ground_horizon_color = Color(0.55, 0.6, 0.65, 1)
+
+[sub_resource type="Sky" id="Sky_rwfxd"]
+sky_material = SubResource("ProceduralSkyMaterial_hpodu")
+
+[sub_resource type="Environment" id="Environment_5d5vv"]
+background_mode = 2
+background_color = Color(0.45, 0.5, 0.55, 1)
+sky = SubResource("Sky_rwfxd")
+ambient_light_source = 2
+ambient_light_color = Color(0.65, 0.72, 0.8, 1)
+ambient_light_energy = 0.8
+fog_enabled = true
+fog_light_color = Color(0.55, 0.6, 0.65, 1)
+fog_density = 0.008
+
+[node name="PrimerRecorrido" type="Node3D" unique_id=2048127314]
+metadata/editor_nivel_id = "95751bc0fe71587e683c2aa0"
+metadata/ree_ambiente = {
+"azimut": -25.0,
+"color_ambiente": [0.65, 0.72, 0.8],
+"color_fondo": [0.45, 0.5, 0.55],
+"color_niebla": [0.55, 0.6, 0.65],
+"color_sol": [1.0, 0.94, 0.82],
+"densidad_niebla": 0.008,
+"energia_ambiente": 0.8,
+"energia_sol": 0.35,
+"fondo": "cielo",
+"hora": 16.0,
+"niebla": true
+}
+
+[node name="Suelo" type="Node3D" parent="." unique_id=1148998459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+script = ExtResource("1")
+datos = SubResource("Resource_2ycl7")
+colision = true
+capa_colision = 5
+modo_colision = "auto"
+material_override = null
+metadata/editor_nivel_id = "c32be23ba65c253236e81fad"
+
+[node name="Fondo" type="Node3D" parent="." unique_id=1277417425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -10)
+script = ExtResource("1")
+datos = SubResource("Resource_ky2um")
+colision = true
+capa_colision = 5
+modo_colision = "auto"
+material_override = null
+metadata/editor_nivel_id = "17d77754f70cfd9aed6c1782"
+
+[node name="Lateral" type="Node3D" parent="." unique_id=1610768799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2.5, 0)
+script = ExtResource("1")
+datos = SubResource("Resource_4ijju")
+colision = true
+capa_colision = 5
+modo_colision = "auto"
+material_override = null
+metadata/editor_nivel_id = "a1371173a1c06c7ca3e6b9ce"
+
+[node name="Plataforma" type="Node3D" parent="." unique_id=594607325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, -4)
+script = ExtResource("1")
+datos = SubResource("Resource_pannh")
+colision = true
+capa_colision = 5
+modo_colision = "auto"
+material_override = null
+metadata/editor_nivel_id = "df27305476ca364e77fa4907"
+
+[node name="Pilar_A" type="Node3D" parent="." unique_id=1260336603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2, -5)
+script = ExtResource("1")
+datos = SubResource("Resource_v8vei")
+colision = true
+capa_colision = 5
+modo_colision = "auto"
+material_override = null
+metadata/editor_nivel_id = "1aadbdb1b61ecd429c0079a0"
+
+[node name="Pilar_B" type="Node3D" parent="." unique_id=1086761552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2, -5)
+script = ExtResource("1")
+datos = SubResource("Resource_4n2ti")
+colision = true
+capa_colision = 5
+modo_colision = "auto"
+material_override = null
+metadata/editor_nivel_id = "f75af9e189efd9d21d97d82d"
+
+[node name="Dintel" type="Node3D" parent="." unique_id=322838754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4.2, -5)
+script = ExtResource("1")
+datos = SubResource("Resource_nvymk")
+colision = true
+capa_colision = 5
+modo_colision = "auto"
+material_override = null
+metadata/editor_nivel_id = "099f7fc1c023d235a95014fc"
+
+[node name="Rampa" type="Node3D" parent="." unique_id=339349705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, 1)
+script = ExtResource("1")
+datos = SubResource("Resource_45osx")
+colision = true
+capa_colision = 5
+modo_colision = "auto"
+material_override = null
+metadata/editor_nivel_id = "bb884bbfcc0763aca010b4eb"
+
+[node name="Puntos" type="Node3D" parent="." unique_id=1927873878]
+metadata/editor_nivel_id = "f890b1db2aa0b760a6c7ac3f"
+
+[node name="Inicio" type="Marker3D" parent="Puntos" unique_id=633848939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+metadata/editor_nivel_id = "7152ad4eca673f2b9dcba4fb"
+
+[node name="Enemigo_zombi_civil" type="Marker3D" parent="." unique_id=920052897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, -4)
+script = ExtResource("3")
+codigo = "zombi_civil"
+cantidad = 1
+intervalo = 1.0
+al_inicio = false
+una_vez = true
+metadata/editor_nivel_id = "9ca1531fac45c1abe05d5256"
+
+[node name="Ambiente" type="WorldEnvironment" parent="." unique_id=1486922165]
+environment = SubResource("Environment_5d5vv")
+metadata/editor_nivel_id = "acfd567024e7244d7a0018ad"
+
+[node name="Sol" type="DirectionalLight3D" parent="." unique_id=2093124207]
+transform = Transform3D(0.90630776, 0.21130916, 0.36599815, 0, -0.8660254, 0.50000006, 0.42261827, -0.45315394, -0.7848855, 0, 0, 0)
+light_color = Color(1, 0.94, 0.82, 1)
+light_energy = 0.35
+metadata/editor_nivel_id = "537d0ca66a086b96fdc24196"

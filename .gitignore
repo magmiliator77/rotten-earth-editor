@@ -1,0 +1,10 @@
+.godot/
+__pycache__/
+*.pyc
+dist/
+*.log
+.DS_Store
+Thumbs.db
+export_credentials.cfg
+conexion_*.json
+origen_ree.json

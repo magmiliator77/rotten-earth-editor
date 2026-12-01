@@ -1,0 +1,60 @@
+NOTAS HISTÓRICAS DE LA ENTREGA PRIVADA
+Las referencias a modelos del juego no se aplican a la edición pública.
+Consulta GUIA.md para la distribución independiente.
+
+REE 0.10.0 - Autoria visual
+
+Guarda y cierra el anterior. Abre RottenEarthEditor.exe de esta carpeta.
+Conserva el mismo perfil y tus mapas. No reemplaza ni modifica tu mapa.
+
+Archivo / Edicion / Ver: acciones generales. Crear pieza / Colocar actor /
+Crear zona: construccion. Lista de elementos: Ver > Lista de elementos.
+Inspector a la derecha: Transformar / Actores / Zonas y selector de todas
+las herramientas. Camara: derecho+WASD, Q/E, rueda+derecho para velocidad.
+
+VERTICES
+Selecciona una pieza: aparecen esquinas con bolitas y sus aristas reales.
+Clic en una bolita entra en vertices. Mayus+clic anade otro punto. Si dos
+puntos coinciden, Mayus prefiere el que falta por seleccionar.
+Arrastra un recuadro desde un hueco para elegir varios puntos; Mayus suma.
+Arrastra las flechas para mover. W/E/R: mover, girar y escalar elementos.
+Clic derecho sin navegar abre el menu de vertices:
+- Unir vertices (soldar): de una pieza; reduce su topologia.
+- Unir vertices entre piezas: el origen se mueve al ultimo punto elegido
+  y quedan enlazados. Las piezas siguen separadas; mover un punto mueve su pareja.
+- Cortar arista: dos extremos de una arista, anade un punto.
+- Dividir cara: una cara y dos vertices no vecinos elegidos con Mayus.
+Se validan los solidos y cada operacion admite Ctrl+Z. Una union que rompe
+el volumen se rechaza; no permite crear geometria invalida.
+Editar geometria > Objeto vuelve a la pieza entera.
+
+TEXTURAS CONTIGUAS
+Materiales: Alinear con superficies contiguas viene activado al aplicar
+un material. Tambien hay Alinear textura de la seleccion para corregir
+materiales ya puestos. La referencia es una cara vecina del mismo material.
+Iguala escala, giro y fase entre superficies que comparten un borde.
+Continuar tambien en esquinas despliega la textura al girar por el borde.
+En ciclos o formas cerradas puede quedar una costura; se informa del numero.
+No modifica materiales distintos ni sustituye una textura no repetible.
+Tras mover piezas vuelve a alinear. No suelda geometria ni tapa huecos.
+Limite de contacto: 6 cm para admitir el solape de encaje del mapa 001.
+UV guardadas en el mapa: se ven igual en el juego y no requieren esta UI.
+
+ACTORES
+Puntos/Inicio muestra el Marine completo del jugador, a escala y orientacion
+del marcador, posado sin controlador FPS. Los enemigos muestran sus modelos
+reales sin IA. Ver > Modelos de actores permite ocultarlos.
+Son vistas de autoria, no se guardan en la escena. La apariencia personal
+del jugador y las variantes aleatorias del caminante se resuelven al jugar.
+
+ZONAS
+Crear zona en la barra superior. Seleccionar: Solo zonas permite elegirlas
+desde dentro sin que el suelo se interponga. G mueve; R cambia su volumen;
+X/Y/Z restringe el escalado. El escalado modifica la forma fisica y conserva
+escala normalizada. Propiedades ofrece tamano/alto, parametros y destinos.
+Ver o Zonas muestra/oculta las ayudas; los modelos de actores son independientes.
+Navegacion sigue siendo una opcion del visor, sin modificar el mapa.
+
+PRUEBAS
+prueba_autoria_010.py --ventana --regresion --exportar reproduce la entrega.
+Capturas y PRUEBA_RELEASE.json documentan el mapa real en perfil aislado.
