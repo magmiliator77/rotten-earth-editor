@@ -1,4 +1,5 @@
 extends RefCounted
+const Estilo := preload("res://ree_externo/estilo.gd")
 ## Formularios de B/C consumen el mismo esquema que la API.
 const Formulario := preload("res://ree_externo/formulario.gd")
 const Ambiente := preload("res://addons/editor_nivel/comandos/ambiente.gd")
@@ -93,7 +94,7 @@ func tocados(a: Dictionary) -> Dictionary:
 func inspector(padre: VBoxContainer, n: Node) -> void:
 	if ed().previas != null:
 		var previa := _nota(padre, ed().previas.descripcion(n))
-		previa.add_theme_color_override("font_color", Color("9aa4b2"))
+		previa.add_theme_color_override("font_color", Estilo.APAGADO)
 	var f = Formulario.new()
 	padre.add_child(f)
 	var d := {}

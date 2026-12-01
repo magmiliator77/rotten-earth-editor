@@ -20,7 +20,7 @@ Instala desde Godot las plantillas de exportación de la misma versión. El pres
 python scripts/verificar.py --godot "RUTA_A_GODOT" --exportar
 ```
 
-La salida queda en `dist/RottenEarthEditor.exe`. El script importa el proyecto y exporta con el preset Windows Desktop. Los metadatos de versión del preset y `ree_externo/version.gd` corresponden a 0.10.0.
+La salida queda en `dist/RottenEarthEditor.exe`. El script importa el proyecto y exporta con el preset Windows Desktop. Los metadatos de versión del preset y `ree_externo/version.gd` corresponden a 0.11.0.
 
 ## Pruebas
 
@@ -28,7 +28,7 @@ La salida queda en `dist/RottenEarthEditor.exe`. El script importa el proyecto y
 python scripts/verificar.py --godot "RUTA_A_GODOT" --pruebas
 ```
 
-Se ejecutan las regresiones de geometría y recursos en un perfil temporal. Los registros quedan en `dist/verificacion/`. El script devuelve error si Godot informa de errores o una prueba falla.
+Se ejecutan las regresiones de geometría, recursos y temas de interfaz en un perfil temporal. Los registros quedan en `dist/verificacion/`. El script devuelve error si Godot informa de errores o una prueba falla.
 
 Las otras pruebas de `ree_externo/prueba*.gd` proceden del desarrollo del juego. Algunas requieren modelos, mapas o un proyecto de Rotten Earth y no forman parte del conjunto independiente. Las comprobaciones automáticas no sustituyen una revisión visual de un mapa real.
 

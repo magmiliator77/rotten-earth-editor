@@ -26,3 +26,7 @@ Para un cliente MCP que admita servidores stdio, configura el ejecutable de Pyth
 Consulta `describir_capacidades` para conocer los nombres y los argumentos de esta versión. Consulta la escena antes de modificarla, trabaja sobre una copia y guarda después de comprobar el resultado. La IA usa el mismo servicio de comandos que la interfaz, aunque algunas operaciones avanzadas solo están expuestas por API.
 
 El servidor es una herramienta para el equipo local. No lo publiques mediante un túnel ni compartas los tokens de conexión. Los mapas y scripts de Godot deben proceder de una fuente de confianza.
+
+## Tema de interfaz
+
+`configurar_interfaz` sin argumentos devuelve el tema activo y las opciones disponibles. Con `{"tema":"Blanco"}` cambia la interfaz y guarda la elección. También admite Oscuro, Azul y Arena. No modifica el mapa.

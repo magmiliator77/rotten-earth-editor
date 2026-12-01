@@ -1,8 +1,8 @@
 <p align="center"><img src="docs/imagenes/portada.svg" alt="Rotten Earth Editor" width="100%"></p>
 
 <p align="center">
-  <a href="https://github.com/magmiliator77/rotten-earth-editor/releases/tag/v0.10.0"><img alt="Descargar para Windows" src="https://img.shields.io/badge/Windows-Descargar-96dc58?style=for-the-badge&logo=windows&logoColor=101816"></a>
-  <img alt="Versión experimental 0.10.0" src="https://img.shields.io/badge/versión-0.10.0_experimental-263c35?style=for-the-badge">
+  <a href="https://github.com/magmiliator77/rotten-earth-editor/releases/tag/v0.11.0"><img alt="Descargar para Windows" src="https://img.shields.io/badge/Windows-Descargar-96dc58?style=for-the-badge&logo=windows&logoColor=101816"></a>
+  <img alt="Versión experimental 0.11.0" src="https://img.shields.io/badge/versión-0.11.0_experimental-263c35?style=for-the-badge">
   <img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478cbf?style=for-the-badge&logo=godotengine&logoColor=white">
 </p>
 
@@ -30,11 +30,23 @@ La geometría se valida al editarla y los cambios admiten deshacer. Los enlaces 
 
 <p align="center"><img src="docs/imagenes/flujo.svg" alt="Geometría, materiales, iluminación, elementos de juego y pruebas" width="100%"></p>
 
+## Temas de interfaz
+
+El tema se cambia desde **Ver > Tema de interfaz**. Hay cuatro opciones y la elección se guarda para la próxima sesión.
+
+| Oscuro | Blanco |
+| --- | --- |
+| [![Tema oscuro](docs/imagenes/tema_oscuro.png)](docs/imagenes/tema_oscuro.png) | [![Tema blanco](docs/imagenes/tema_blanco.png)](docs/imagenes/tema_blanco.png) |
+| Azul | Arena |
+| [![Tema azul](docs/imagenes/tema_azul.png)](docs/imagenes/tema_azul.png) | [![Tema arena](docs/imagenes/tema_arena.png)](docs/imagenes/tema_arena.png) |
+
+El cambio afecta a la interfaz. La iluminación, los materiales y el resto de datos del mapa se conservan. El logo del programa es el cubo verde, también en el icono del ejecutable de Windows.
+
 ## Empezar
 
 ### Windows
 
-1. Descarga el ZIP de la [última versión](https://github.com/magmiliator77/rotten-earth-editor/releases/tag/v0.10.0).
+1. Descarga el ZIP de la [última versión](https://github.com/magmiliator77/rotten-earth-editor/releases/tag/v0.11.0).
 2. Extrae la carpeta y abre `RottenEarthEditor.exe`.
 3. Crea un mapa desde **Archivo** y empieza con **Crear pieza**.
 4. Guarda el mapa antes de cerrar. La [guía](docs/GUIA.md) explica los controles y el flujo de trabajo.

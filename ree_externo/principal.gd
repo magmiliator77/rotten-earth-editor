@@ -139,12 +139,18 @@ var _campo_proyecto: LineEdit
 var _aviso_config: Label
 
 
+var _tema_fondo: ColorRect
+var _tema_tarjeta: PanelContainer
+var _tema_menu: PopupMenu
+
+
 func _ready() -> void:
 	# Antes de abrir ningun mapa: zonas, mecanismos y llaves se cargan sin
 	# ejecutar su comportamiento de juego (ver nucleo/autoria.gd).
 	Autoria.marcar()
 	get_window().title = "Rotten Earth Editor · v%s · %s" % [Version.NUMERO, Version.CANAL]
 	get_window().min_size = Vector2i(1080, 700)
+	Estilo.usar(Estilo.cargar())
 	theme = Estilo.tema()
 	get_tree().auto_accept_quit = false
 	_interfaz()
@@ -152,6 +158,9 @@ func _ready() -> void:
 	servicio = Servicio.new(contexto)
 	Registro.registrar_todo(servicio)
 	servicio.registrar("consultar_version", {"descripcion": "Version instalada del editor, funciones disponibles, pendientes y requisitos de Probar."}, func(_a, _tx): return Version.datos())
+	servicio.registrar("configurar_interfaz", {"descripcion":"Consultar o cambiar el tema de la interfaz sin modificar el mapa. La elección se guarda en este equipo.","args":{"tema":{"tipo":"texto","enum":Estilo.NOMBRES}},"en_lote":false},func(a,_tx):
+		if a.has("tema"): return _aplicar_tema(str(a.tema))
+		return {"tema":Estilo.actual,"temas":Estilo.NOMBRES})
 	# Lo registra la app y no el addon: depende de lanzar otro proceso.
 	probar = Probar.new(self)
 	add_child(probar)
@@ -169,6 +178,7 @@ func _ready() -> void:
 	# El catalogo conserva los comandos originales pero declara los que aun
 	# no estan portados como no disponibles, tanto para botones como para IA.
 	var admitidos := ["describir_capacidades", "estado", "lote", "nueva_escena", "abrir_escena", "guardar", "deshacer", "rehacer", "consultar_escena", "consultar_nodo", "consultar_clase", "seleccionar", "obtener_seleccion", "asignar_ids", "crear_pieza", "consultar_pieza", "crear_csg", "transformar_nodo", "mover_nodos", "renombrar_nodo", "eliminar_nodo", "duplicar_nodo", "captura", "crear_zona", "forma_zona", "crear_mecanismo", "configurar_elemento", "enlazar_destinos", "consultar_mecanismos", "crear_marcador", "listar_marcadores", "modo_elementos", "seleccionar_elementos", "deseleccionar_elementos", "modo_manipulador", "mover_vertices", "mover_caras", "extruir_caras", "soldar_vertices", "subdividir_arista", "dividir_cara", "asignar_material", "fijar_etapa", "configurar_colision", "configurar_progresion", "crear_objeto_progresion", "configurar_objeto_progresion", "crear_acceso", "configurar_acceso", "crear_entrada_acceso", "configurar_entrada_acceso", "consultar_progresion"]
+	admitidos.append("configurar_interfaz")
 	for comando in servicio._comandos:
 		if comando in ["enlazar_vertices","desenlazar_vertices","consultar_enlaces","encajar_piezas"]: continue
 		if comando == "alinear_texturas_contiguas": continue
@@ -247,6 +257,7 @@ func _ready() -> void:
 
 func _interfaz() -> void:
 	var fondo := ColorRect.new()
+	_tema_fondo = fondo
 	fondo.color = Estilo.FONDO
 	fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	fondo.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -264,7 +275,23 @@ func _interfaz() -> void:
 	columna.add_child(menus)
 	_menu_acciones(menus,"Archivo",[["Nuevo mapa",func(): _proteger(func(): _dialogo(true))],["Abrir mapa",func(): _proteger(func(): _dialogo(false))],["Guardar",func(): _ejecutar("guardar",{})]])
 	_menu_acciones(menus,"Edición",[["Deshacer",func(): _ejecutar("deshacer",{})],["Rehacer",func(): _ejecutar("rehacer",{})],["Eliminar selección",_eliminar]])
-	_menu_acciones(menus,"Ver",[["Lista de elementos",func(): _panel_izq.visible = not _panel_izq.visible],["Zonas y enlaces",func(): juego.visibles = not juego.visibles; _resaltar()],["Modelos de actores",func(): actores_visibles = not actores_visibles],["Navegación",func(): _boton_navegacion.button_pressed = not _boton_navegacion.button_pressed],["Rejilla",_alternar_rejilla],["Maximizar visor",_alternar_paneles]])
+	var menu_ver := _menu_acciones(menus,"Ver",[["Lista de elementos",func(): _panel_izq.visible = not _panel_izq.visible],["Zonas y enlaces",func(): juego.visibles = not juego.visibles; _resaltar()],["Modelos de actores",func(): actores_visibles = not actores_visibles],["Navegación",func(): _boton_navegacion.button_pressed = not _boton_navegacion.button_pressed],["Rejilla",_alternar_rejilla],["Maximizar visor",_alternar_paneles]])
+	_tema_menu = PopupMenu.new()
+	_tema_menu.name = "Temas"
+	for i in Estilo.NOMBRES.size():
+		_tema_menu.add_radio_check_item(Estilo.NOMBRES[i], i)
+		_tema_menu.set_item_checked(i, Estilo.NOMBRES[i] == Estilo.actual)
+	_tema_menu.id_pressed.connect(func(i): _aplicar_tema(Estilo.NOMBRES[i]))
+	menu_ver.get_popup().add_child(_tema_menu)
+	menu_ver.get_popup().add_separator()
+	menu_ver.get_popup().add_submenu_item("Tema de interfaz", "Temas")
+	var logo := TextureRect.new()
+	logo.texture = preload("res://ree_externo/marca/ree.png")
+	logo.custom_minimum_size = Vector2(30, 30)
+	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	logo.tooltip_text = "Rotten Earth Editor"
+	cabecera.add_child(logo)
 	var marca := Label.new()
 	marca.text = "ROTTEN EARTH"
 	marca.add_theme_color_override("font_color", Estilo.ACENTO)
@@ -504,11 +531,12 @@ func _interfaz() -> void:
 	_bienvenida.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_contenedor.add_child(_bienvenida)
 	var tarjeta := PanelContainer.new()
-	tarjeta.add_theme_stylebox_override("panel", Estilo.caja(Color("22262deb"), Estilo.BORDE, 9, 24))
+	_tema_tarjeta = tarjeta
+	tarjeta.add_theme_stylebox_override("panel", Estilo.caja(Estilo.PANEL, Estilo.BORDE, 9, 24))
 	_bienvenida.add_child(tarjeta)
 	var inicio := VBoxContainer.new()
 	tarjeta.add_child(inicio)
-	_titulo(inicio, "TU PRÓXIMO MAPA EMPIEZA AQUÍ")
+	_titulo(inicio, "MAPAS")
 	var bienvenida := Label.new()
 	bienvenida.text = "Crea un mapa y añade suelo, paredes y rampas."
 	bienvenida.add_theme_color_override("font_color", Estilo.APAGADO)
@@ -2033,3 +2061,23 @@ func _consultar_acciones(a: Dictionary, _tx) -> Dictionary:
 	if a.get("posicion") != null: p = Vector3(a.posicion[0], a.posicion[1], a.posicion[2])
 	if n == null and p == null: return {"error": {"codigo": "valor_invalido", "mensaje": "Indica nodo, posicion o ambos."}}
 	return {"acciones": menu_ctx.acciones(n, p)}
+
+
+func _aplicar_tema(nombre: String) -> Dictionary:
+	if not Estilo.PALETAS.has(nombre):
+		return {"error":{"codigo":"tema","mensaje":"Tema de interfaz desconocido."}}
+	var error := Estilo.guardar(nombre)
+	if error != OK:
+		estado.text = "No se pudo guardar el tema: " + error_string(error)
+		return {"error":{"codigo":"guardar_tema","mensaje":estado.text}}
+	var anterior: Dictionary = Estilo.PALETAS[Estilo.actual]
+	Estilo.usar(nombre)
+	theme = Estilo.tema()
+	Estilo.recolorear(self, anterior, theme)
+	_tema_fondo.color = Estilo.FONDO
+	_tema_tarjeta.add_theme_stylebox_override("panel", Estilo.caja(Estilo.PANEL, Estilo.BORDE, 9, 24))
+	for i in Estilo.NOMBRES.size():
+		_tema_menu.set_item_checked(i, Estilo.NOMBRES[i] == nombre)
+	consola.actualizar_tema()
+	queue_redraw()
+	return {"tema":nombre,"temas":Estilo.NOMBRES,"guardado":true}

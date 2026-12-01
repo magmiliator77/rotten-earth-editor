@@ -1,6 +1,6 @@
 extends RefCounted
 ## Fuente comun de version para la interfaz, la API y la exportacion Windows.
-const NUMERO := "0.10.0"
+const NUMERO := "0.11.0"
 const CANAL := "experimental"
 const FECHA := "01/12/2026"
 
@@ -13,6 +13,7 @@ static func datos() -> Dictionary:
 		"motor": Engine.get_version_info().get("string", ""),
 		"objetivo": "Crear y configurar niveles desde REE, con las mismas operaciones para la persona y la IA.",
 		"incluido": [
+			"Logo del cubo verde y temas Oscuro, Blanco, Azul y Arena; selección persistente en Ver > Tema de interfaz.",
 			"Lluvia y nieve locales con viento y colisiones, musica sincronizada por capas y desplegado UV con costuras.",
 			"Exportar a GLB lo visible o la seleccion, con materiales PBR y decoracion; vuelve como piezas o instancia.",
 			"Exportar el nivel jugable sin REE: .exe de Windows o proyecto Godot .zip, con el Godot y el juego de Probar.",

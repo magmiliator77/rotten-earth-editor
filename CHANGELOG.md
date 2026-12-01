@@ -1,5 +1,14 @@
 # Cambios
 
+## 0.11.0 — Logo y temas de interfaz
+
+- Cubo verde como logo de la cabecera, icono del programa y ejecutable de Windows.
+- Selector en Ver > Tema de interfaz: Oscuro, Blanco, Azul y Arena.
+- Cambio inmediato y preferencia guardada en el equipo.
+- Colores de campos, menús, botones, iconos y consola adaptados al tema.
+- API `configurar_interfaz` y pruebas de contraste, persistencia e integridad del mapa.
+
+
 ## 0.10.0 — Edición pública
 
 Primera publicación independiente de Rotten Earth Editor, basada en la entrega de autoría visual 0.10.

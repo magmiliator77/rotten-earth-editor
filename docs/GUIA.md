@@ -2,6 +2,12 @@
 
 REE se abre como una aplicación independiente. El visor ocupa el centro y las propiedades de la selección aparecen a la derecha. Arriba están los menús generales y las acciones para crear piezas, actores y zonas. La lista de elementos se puede desplegar desde **Ver**.
 
+## Cambiar el tema
+
+Abre **Ver > Tema de interfaz** y elige **Oscuro**, **Blanco**, **Azul** o **Arena**. El cambio es inmediato y se recuerda al volver a abrir el editor. No modifica la escena ni añade pasos al historial de deshacer.
+
+La preferencia se guarda en `interfaz.cfg`, dentro del perfil del editor. No hace falta copiar este archivo para trasladar un mapa a otro equipo.
+
 ## 1. Crear y guardar
 
 Crea un mapa desde Archivo y guárdalo con un nombre que puedas reconocer. REE usa escenas `.tscn` de Godot. Guarda a menudo y conserva copias antes de una edición grande.

@@ -17,6 +17,7 @@ var cuerpo: VBoxContainer
 var registro: RichTextLabel
 var entrada: LineEdit
 var lineas: Array[String] = []
+var _entradas: Array[Dictionary] = []
 var _ultimo_estado := ""
 var _historial: Array[String] = []
 var _pos_historial := -1
@@ -47,7 +48,7 @@ func _init(editor, linea_estado: Label) -> void:
 	registro.scroll_following = true
 	registro.selection_enabled = true
 	registro.bbcode_enabled = true
-	registro.add_theme_stylebox_override("normal", Estilo.caja(Color("15181c"), Estilo.BORDE, 4, 6))
+
 	cuerpo.add_child(registro)
 	entrada = LineEdit.new()
 	entrada.placeholder_text = "orden {\"arg\": valor} · Intro ejecuta · ↑↓ historial · «ayuda» lista órdenes"
@@ -87,20 +88,31 @@ func _process(_delta: float) -> void:
 
 
 func anotar(texto: String, tipo := "info") -> void:
-	var colores := {"info": Estilo.TEXTO, "estado": Estilo.APAGADO, "error": Color("e77770"), "orden": Estilo.ACENTO}
 	var hora := Time.get_time_string_from_system()
 	lineas.append("%s  %s" % [hora, texto])
-	registro.push_color(Estilo.APAGADO)
-	registro.add_text(hora + "  ")
-	registro.pop()
-	registro.push_color(colores.get(tipo, Estilo.TEXTO))
-	registro.add_text(texto + "\n")
-	registro.pop()
+	_entradas.append({"hora":hora,"texto":texto,"tipo":tipo})
+	_escribir_entrada(_entradas[-1])
 	if lineas.size() > MAX_LINEAS:
 		lineas = lineas.slice(lineas.size() - MAX_LINEAS)
-		# Rehacer el texto es raro (cada 400 lineas) y mantiene el limite.
-		registro.clear()
-		for l in lineas: registro.add_text(l + "\n")
+		_entradas = _entradas.slice(_entradas.size() - MAX_LINEAS)
+		actualizar_tema()
+
+
+func _escribir_entrada(e: Dictionary) -> void:
+	var error_color := Color("a32922") if Estilo.actual in ["Blanco", "Arena"] else Color("f18d86")
+	var colores := {"info":Estilo.TEXTO,"estado":Estilo.APAGADO,"error":error_color,"orden":Estilo.ACENTO}
+	registro.push_color(Estilo.APAGADO)
+	registro.add_text(e.hora + "  ")
+	registro.pop()
+	registro.push_color(colores.get(e.tipo, Estilo.TEXTO))
+	registro.add_text(e.texto + "\n")
+	registro.pop()
+
+
+func actualizar_tema() -> void:
+	registro.clear()
+	for e in _entradas: _escribir_entrada(e)
+
 
 
 func _orden_terminada(origen: String, nombre: String, _args: Dictionary, respuesta: Dictionary) -> void:

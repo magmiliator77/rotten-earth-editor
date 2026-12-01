@@ -22,7 +22,7 @@ def main():
             print(name+': OK')
         run('importacion',['--editor','--import'])
         if a.pruebas:
-            for name in ['prueba_geometria','prueba_recursos']:
+            for name in ['prueba_geometria','prueba_recursos','prueba_temas']:
                 run(name,['--script','res://ree_externo/'+name+'.gd','--','--sin-api'])
         if a.exportar:
             run('exportacion',['--export-release','Windows Desktop',str(root/'dist/RottenEarthEditor.exe')])
