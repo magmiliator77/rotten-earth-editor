@@ -1,4 +1,4 @@
-# Mi primer mapa en REE
+# Guía de uso de REE
 
 REE se abre como una aplicación independiente. El visor ocupa el centro y las propiedades de la selección aparecen a la derecha. Arriba están los menús generales y las acciones para crear piezas, actores y zonas. La lista de elementos se puede desplegar desde **Ver**.
 
@@ -23,7 +23,7 @@ Para abrir el ejemplo incluido, copia `mapas/PrimerRecorrido.tscn` del ZIP a la 
 | W / E / R fuera de navegación | Mover / girar / escalar elementos |
 | Ctrl+Z | Deshacer |
 
-## 3. Levantar una habitación
+## 3. Crear y editar piezas
 
 Usa **Crear pieza** para añadir un suelo, después paredes y plataformas. Trabaja primero con volúmenes sencillos y revisa proporciones y pasos. El inspector permite ajustar las transformaciones y la colisión.
 
@@ -55,6 +55,6 @@ Guarda y abre la configuración de Probar. Indica el ejecutable de Godot y la ca
 
 Para exportar un nivel jugable necesitas el mismo proyecto y, si quieres un EXE, las plantillas de exportación de Godot. Comprueba siempre la carpeta exportada en un entorno limpio antes de compartirla.
 
-## Si algo no sale bien
+## Problemas frecuentes
 
 Si Probar no arranca, revisa las rutas de Godot y del juego. Si no aparecen personajes, recuerda que esta edición lleva marcadores. Si una textura deja una costura, revisa continuidad, escala y ciclos. Si el visor no arranca, comprueba los controladores y el soporte Vulkan de la GPU.

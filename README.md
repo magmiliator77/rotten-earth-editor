@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/imagenes/portada.svg" alt="Rotten Earth Editor — del primer bloque al nivel" width="100%"></p>
+<p align="center"><img src="docs/imagenes/portada.svg" alt="Rotten Earth Editor" width="100%"></p>
 
 <p align="center">
   <a href="https://github.com/magmiliator77/rotten-earth-editor/releases/tag/v0.10.0"><img alt="Descargar para Windows" src="https://img.shields.io/badge/Windows-Descargar-96dc58?style=for-the-badge&logo=windows&logoColor=101816"></a>
@@ -6,9 +6,9 @@
   <img alt="Godot 4.7.2" src="https://img.shields.io/badge/Godot-4.7.2-478cbf?style=for-the-badge&logo=godotengine&logoColor=white">
 </p>
 
-Empecé REE para construir los mapas de **Rotten Earth** y poder retocarlos a mano sin salir del mismo flujo de trabajo. Quería levantar una habitación, abrir un paso, colocar una puerta y comprobar cómo encaja todo antes de dar el mapa por terminado.
+REE es el editor de mapas de **Rotten Earth**, desarrollado con Godot.
 
-El resultado es un editor 3D hecho con Godot: permite trabajar con piezas, caras y vértices, aplicar materiales, preparar luces y configurar elementos de juego. También tiene una API local para que un asistente pueda usar las mismas operaciones que la interfaz.
+Permite editar piezas, caras y vértices, aplicar materiales, colocar luces y configurar elementos del juego. Incluye una API local y un puente MCP para editar mapas mediante scripts o asistentes.
 
 **Está en desarrollo.** Esta es la edición pública del editor. Los personajes y el proyecto completo de Rotten Earth se distribuyen por separado. Puedes construir y guardar mapas aquí; para probarlos con el jugador real necesitas configurar el proyecto del juego.
 
@@ -28,7 +28,7 @@ El resultado es un editor 3D hecho con Godot: permite trabajar con piezas, caras
 
 La geometría se valida al editarla y los cambios admiten deshacer. Los enlaces entre vértices de piezas distintas mantienen las piezas separadas y propagan el movimiento.
 
-<p align="center"><img src="docs/imagenes/flujo.svg" alt="Construir → dar forma → vestir → configurar → probar" width="100%"></p>
+<p align="center"><img src="docs/imagenes/flujo.svg" alt="Geometría, materiales, iluminación, elementos de juego y pruebas" width="100%"></p>
 
 ## Empezar
 
@@ -47,11 +47,11 @@ El ZIP incluye `mapas/PrimerRecorrido.tscn`: un ejemplo sencillo con suelo, ramp
 
 Abre `project.godot` con **Godot 4.7.2** y ejecuta el proyecto con F6 sobre `ree_externo/principal.tscn` o F5 desde Godot. Consulta [desarrollo y compilación](docs/DESARROLLO.md) para ejecutarlo por terminal, compilar y pasar las pruebas.
 
-## Un vistazo al trabajo con mapas
+## Capturas
 
 ![Ejemplo construido y reabierto con el ejecutable público, sin modelos del juego](docs/imagenes/edicion_publica.png)
 
-Este pequeño recorrido está incluido en la descarga. Sirve para explorar las piezas y empezar a editarlas.
+El mapa de ejemplo está incluido en la descarga y se puede editar.
 
 ![Mapa de cuevas en el visor del editor](docs/imagenes/inicio_mapa_real.png)
 
@@ -66,7 +66,7 @@ En esta edición pública las apariciones siguen siendo editables, pero se repre
 
 </details>
 
-## Qué conviene saber
+## Requisitos y limitaciones
 
 - **F5 / Probar en el juego** necesita Godot y una copia compatible del proyecto de Rotten Earth. Este repositorio por sí solo no incluye una partida FPS.
 - La exportación de un nivel jugable también depende del juego; para generar un EXE hacen falta las plantillas de exportación del motor.
@@ -76,9 +76,9 @@ En esta edición pública las apariciones siguen siendo editables, pero se repre
 
 ## Documentación
 
-| Quiero… | Documento |
+| Contenido | Documento |
 | --- | --- |
-| Construir mi primer mapa | [Guía de uso](docs/GUIA.md) |
+| Uso del editor | [Guía de uso](docs/GUIA.md) |
 | Entender la estructura y el guardado | [Arquitectura](docs/ARQUITECTURA.md) |
 | Conectar un asistente o un script | [API local y MCP](docs/API.md) |
 | Ejecutar, compilar o verificar el editor | [Desarrollo](docs/DESARROLLO.md) |
